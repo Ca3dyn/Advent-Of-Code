@@ -21,24 +21,24 @@ for id in inputs:
     else:
         idTable[id] = 1
 
-# Dictionary of the three largest key-value pairs (largest by value)
-threeLargestIds = {}
+# Dictionary of the three smallest key-value pairs (smallest by value)
+threeSmallestIds = {}
 
-# Make a while loop that repeats until the three largest dictionary is filled
-while len(threeLargestIds) < 3:
-    # Get the current max from the ID table
-    currentMax = max(idTable, key=idTable.get)
-    # Put the max in the threeLargestIds dictionary
-    threeLargestIds[currentMax] = idTable.get(currentMax)
-    # Remove the current max from the idTable
-    idTable.pop(currentMax)
+# Make a while loop that repeats until the three smallest dictionary is filled
+while len(threeSmallestIds) < 3:
+    # Get the current min from the ID table
+    currentMin = min(idTable, key=idTable.get)
+    # Put the min in the threeLargestIds dictionary
+    threeSmallestIds[currentMin] = idTable.get(currentMin)
+    # Remove the current min from the idTable
+    idTable.pop(currentMin)
 
-# Here are the three largest values and their keys
-print(threeLargestIds)
+# Here are the three smallest values and their keys
+print(threeSmallestIds)
 
-# Grab just the keys out of the three largest key-value pairs
-theBiggestTheLargest = threeLargestIds.keys()
-# Loop through the largest keys and multiply them
+# Grab just the keys out of the three smallest key-value pairs
+theBiggestTheLargest = threeSmallestIds.keys()
+# Loop through the smallest keys and multiply them
 totalSum = 1
 for key in theBiggestTheLargest:
     totalSum *= key
