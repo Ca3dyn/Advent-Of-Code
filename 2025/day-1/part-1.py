@@ -41,10 +41,14 @@ for i in range(len(inputs)):
     if inputs[i][0] == "L":
         # Subtract the rotation amount
         currentIndex -= rotateAmount
+
         # Use modulo to get rid of unnecessary 100s (full turns)
+        # NOTE: when using modulo with negative dividends, the output is whatever
+            #   the multiple of the divisor is that is bigger than the absolute value of the
+            #   dividend, subtracted by the dividend.
+            #   Ex: -427 mod 100 = 73
+            #   because the multiple we use is (5) * 100 = 500 then - 427 which equals 73
         currentIndex %= 100
-        # Find the absolute value to get the final index of this iteration
-        abs(currentIndex)
 
         finalPositions.append(currentIndex)
         # Testing to see results in console
@@ -52,11 +56,11 @@ for i in range(len(inputs)):
 
     # This defines right (positive) rotations
     elif inputs[i][0] == "R":
-        # Add the rotation amount (modulo 100 to get rid of a whole turn)
-        currentIndex += (rotateAmount % 100)
-        # If final answer is over 99, subtract 100
-        if currentIndex > 99:
-            currentIndex -= 100
+        # Add the rotation amount
+        currentIndex += rotateAmount
+
+        # Use modulo to get rid of unnecessary 100s (full turns)
+        currentIndex %= 100
         
         finalPositions.append(currentIndex)
         # Testing to see results in console
