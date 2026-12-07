@@ -1,8 +1,7 @@
 inputs = list()
 
 # Open the inputs from the txt file and put into a list
-# I dont love using an absolute path but whatever
-with open('/Users/ca3dyn/Desktop/VSCode/advent_of_code/2026/day-1/inputs.txt', 'r') as inputFile:
+with open('inputs.txt', 'r') as inputFile:
     # Reading each line independently, stripping them of newlines, and adding to inputs
     line = inputFile.readline()
     while line:
