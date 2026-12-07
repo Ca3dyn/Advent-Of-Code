@@ -3,8 +3,13 @@
 # files = os.listdir(cwd)  # Get all the files in that directory
 # print("Files in %r: %s" % (cwd, files))
 
+finalPositions = list()
 inputs = list()
-finalZeroCounter = 0
+finalZeroes = 0
+passingZeroes = 0
+# The variable storing the amount of times the dial points at 0.
+# Add (ending at zero) + (points at zero during the rotation)
+totalZeroCount = 0
 
 # Open the inputs from the txt file and put into a list
 # I dont love using an absolute path but whatever
@@ -40,28 +45,50 @@ for i in range(len(inputs)):
     # This defines left (negative) rotations
     if inputs[i][0] == "L":
         # Subtract the rotation amount
-        currentIndex -= rotateAmount
-        # Loop for as long as the number is <99, adding 100 and incrementing zero counter
-        while currentIndex < -99:
-            currentIndex += 100
-            finalZeroCounter += 1
-        # Find the absolute value to get the final index of this iteration
-        abs(currentIndex)
+        rotateAmount = -rotateAmount
+        currentIndex += rotateAmount
 
+        # ERROR: the issue is that with negatives, when the last final position was 0,
+        # it subtracts the next rotation from zero, but when it cancels them out
+        # by adding the 100, it counts as going back over zero again
+
+        # This is where we deal with <0 (passing zero)
+        # NOTE: when using modulo with negative dividends, the output is whatever
+        #   the multiple of the divisor is that is bigger than the absolute value of the
+        #   dividend, subtracted by the dividend.
+        #   Ex: -427 mod 100 = 73
+        #   because the multiple we use is (5) * 100 = 500 then - 427 which equals 73
+        while currentIndex < 0:
+            currentIndex += 100
+            if currentIndex != 0:
+                passingZeroes += 1
+
+        finalPositions.append(currentIndex)
         # Testing to see results in console
         # print("3) Final Index:", currentIndex)
 
     # This defines right (positive) rotations
     elif inputs[i][0] == "R":
-        # Add the rotation amount (modulo 100 to get rid of a whole turn)
+        # Add the rotation amount
         currentIndex += rotateAmount
-        # Loop for as long as the number is >99, subtracting 100 and incrementing zero counter
+
+        # This is where we deal with >99 (passing zero)
         while currentIndex > 99:
             currentIndex -= 100
-            finalZeroCounter += 1 
+            if currentIndex != 0:
+                passingZeroes += 1
         
+        finalPositions.append(currentIndex)
         # Testing to see results in console
         # print("3) Final Index:", currentIndex)
 
 
-print("This many zeroes:", finalZeroCounter)
+# Finally use a for loop to count the amount of final zeroes
+for i in range(len(finalPositions)):
+    if finalPositions[i] == 0:
+        finalZeroes += 1
+
+totalZeroCount = finalZeroes + passingZeroes
+print("Final Zeroes:", finalZeroes)
+print("Passing Zeroes:", passingZeroes)
+print("Total Zeroes:", totalZeroCount)
